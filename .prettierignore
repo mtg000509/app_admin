@@ -1,0 +1,15 @@
+.DS_Store
+
+.vscode
+.idea
+
+node_modules
+dist
+dist-ssr
+
+logs
+*.log*
+
+*-lock.yaml
+**/*.svg
+**/*.sh
