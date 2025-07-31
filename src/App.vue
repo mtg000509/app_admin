@@ -1,8 +1,7 @@
 <script setup lang="ts">
-defineOptions({name: 'App'})
+defineOptions({ name: 'App' });
 </script>
 
 <template>
-  <div>APP
-  </div>
+  <router-view />
 </template>
