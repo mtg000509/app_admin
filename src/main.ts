@@ -1,10 +1,16 @@
-import {createApp} from 'vue'
+import { createApp } from 'vue';
 
 // 引入全局样式
-import "@/styles/index.scss";
+import '@/styles/index.scss';
 
-import App from './App.vue'
+// 引入状态管理
+import pinia from '@/store';
 
-const app = createApp(App)
+import App from './App.vue';
 
-app.mount('#app')
+const app = createApp(App);
+
+// 挂载状态管理
+app.use(pinia);
+
+app.mount('#app');
