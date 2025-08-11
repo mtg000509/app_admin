@@ -1,18 +1,18 @@
 import { createI18n } from 'vue-i18n';
 
-import type { LangKey } from '@/types';
+import type { LanguageKey } from '@/types';
 
 import enUs from './en-us/index';
 import zhCn from './zh-cn/index';
 
 // 语言选项
-const LANG_OPT: Record<LangKey, string> = {
+const LANGUAGE_OPTION: Record<LanguageKey, string> = {
   enUs: 'English',
   zhCn: '简体中文',
 };
 
 // 语言包
-const langPkg: Record<LangKey, any> = {
+const LANGUAGE_PACKAGE: Record<LanguageKey, any> = {
   enUs,
   zhCn,
 };
@@ -28,9 +28,11 @@ const i18n = createI18n({
   // 启用全局注入，允许在组件中使用 `$t` 等方法
   globalInjection: true,
   // 语言包配置
-  messages: langPkg,
+  messages: LANGUAGE_PACKAGE,
 });
 
 export default i18n;
 
-export { LANG_OPT };
+export { LANGUAGE_OPTION };
+
+export * from './element';

@@ -1,0 +1,16 @@
+export default {
+  accountInfo: 'Account Info',
+  logout: 'Log Out',
+  systemSetting: 'System Setup',
+  systemLanguage: 'Language',
+  systemTheme: 'System Theme',
+  darkColor: 'Dark',
+  lightColor: 'Light',
+  primaryColor: 'Main Color',
+  updateConfig: 'Update Settings',
+  resetConfig: 'Reset Settings',
+  resetConfirm: 'Are you sure to reset?',
+  sure: 'Sure',
+  cancel: 'Cancel',
+  warning: 'Warning',
+};

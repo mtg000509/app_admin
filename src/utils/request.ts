@@ -1,5 +1,8 @@
 import axios, { type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
 
+import { useAuthStore } from '@/store';
+import { md5Hash } from '@/utils';
+
 const request: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   timeout: 10000,
@@ -10,6 +13,24 @@ const request: AxiosInstance = axios.create({
 
 request.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
+    const { tokenInfo } = useAuthStore();
+
+    if (tokenInfo.token) {
+      config.params ||= {};
+      config.params['time'] = new Date().valueOf();
+
+      const signData = { ...config.params, token: tokenInfo.token };
+      const keys = Object.keys(signData).sort();
+      let signTemp = '';
+
+      keys.forEach((key) => {
+        if (key === 'sign') return;
+        signTemp += `${key}${signData[key]}`;
+      });
+
+      config.params['sign'] = md5Hash(signTemp);
+    }
+
     return config;
   },
   (error) => Promise.reject(error),

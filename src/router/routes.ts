@@ -1,7 +1,11 @@
+import UserInfo from '@/views/auth/user/info/index.vue';
+import UserSafe from '@/views/auth/user/safe/index.vue';
+
+import * as Icons from './icons';
+
 import type { RouteRecordRaw } from 'vue-router';
 
-// 静态路由
-const staticRoutes: RouteRecordRaw[] = [
+const BASE_ROUTES: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'Layout',
@@ -16,16 +20,64 @@ const staticRoutes: RouteRecordRaw[] = [
         name: 'Home',
         component: () => import('@/views/home/index.vue'),
         meta: {
+          title: 'route.home',
+          icon: Icons.MdiHome,
           hidden: false,
         },
       },
     ],
   },
+  {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/auth/login/index.vue'),
+    meta: {
+      hidden: true,
+    },
+  },
+  {
+    path: '/account',
+    name: 'Account',
+    component: () => import('@/views/auth/account/index.vue'),
+    meta: {
+      hidden: true,
+    },
+  },
+  /* 匹配路由 */
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'Error',
+    component: () => import('@/views/error/404/index.vue'),
+    meta: {
+      hidden: true,
+    },
+  },
 ];
 
-// 动态路由
-const dynamicRoutes: RouteRecordRaw[] = [];
+// 账户路由
+const USER_ROUTES: RouteRecordRaw[] = [
+  {
+    path: '/info',
+    name: 'UserInfo',
+    component: UserInfo,
+    meta: {
+      title: 'route.accountInfo',
+      icon: Icons.MdiAccountDetails,
+      hidden: false,
+    },
+  },
+  {
+    path: '/safe',
+    name: 'UserSafe',
+    component: UserSafe,
+    meta: {
+      title: 'route.accountSafe',
+      icon: Icons.MdiShieldAccount,
+      hidden: false,
+    },
+  },
+];
 
-export default [...staticRoutes, ...dynamicRoutes];
+const ROUTES: RouteRecordRaw[] = [...BASE_ROUTES];
 
-export { staticRoutes, dynamicRoutes };
+export { ROUTES, BASE_ROUTES, USER_ROUTES };

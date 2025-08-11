@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
 import setupRouterGuards from './guards';
-import routes from './routes';
+import { ROUTES } from './routes';
 
 const router = createRouter({
   /*
@@ -11,7 +11,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   // 路由配置
-  routes,
+  routes: ROUTES,
 
   // 滚动行为
   scrollBehavior(to, _from, savedPosition) {

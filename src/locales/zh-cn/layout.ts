@@ -1,0 +1,16 @@
+export default {
+  accountInfo: '账户信息',
+  logout: '退出登录',
+  systemSetting: '系统设置',
+  systemLanguage: '系统语言',
+  systemTheme: '系统主题',
+  darkColor: '深色',
+  lightColor: '浅色',
+  primaryColor: '主题色',
+  updateConfig: '更新配置',
+  resetConfig: '重置配置',
+  resetConfirm: '确定要重置吗？',
+  sure: '确定',
+  cancel: '取消',
+  warning: '警告',
+};

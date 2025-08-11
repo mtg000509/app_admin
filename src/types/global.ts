@@ -1,4 +1,11 @@
-// 语言选项类型
-type LangKey = 'zhCn' | 'enUs';
+// 语言键
+type LanguageKey = 'zhCn' | 'enUs';
 
-export type { LangKey };
+// 偏好信息
+interface PreferencesInfo {
+  title: string;
+  logo: string;
+  help: string;
+}
+
+export type { LanguageKey, PreferencesInfo };
