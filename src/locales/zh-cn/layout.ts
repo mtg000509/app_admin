@@ -13,4 +13,5 @@ export default {
   sure: '确定',
   cancel: '取消',
   warning: '警告',
+  dataRefreshInterval: '数据刷新间隔',
 };

@@ -111,6 +111,9 @@ onUnmounted(() => {
 
 .el-main {
   width: calc(100vw - $aside-width);
+
+  /* 限制显示内容最小宽度 */
+  min-width: 500px;
   height: calc(100vh - $header-height);
   padding: 20px;
   transition: all 0.3s ease-in-out;

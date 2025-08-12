@@ -13,4 +13,5 @@ export default {
   sure: 'Sure',
   cancel: 'Cancel',
   warning: 'Warning',
+  dataRefreshInterval: 'Data Refresh',
 };

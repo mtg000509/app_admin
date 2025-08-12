@@ -52,6 +52,7 @@ const useAuthStore = defineStore(
     const userLogout = () => {
       Object.assign(tokenInfo, { token: null, token_expire_time: null });
       licenseInfo.value = null;
+      window.location.reload();
     };
 
     return { MENU_LIST, tokenInfo, userInfo, userLogin, licenseInfo, getLicense, userLogout };

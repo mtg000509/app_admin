@@ -71,11 +71,15 @@ const darkMode = ref(false);
 // 主题色
 const primaryColor = ref('');
 
+// 数据刷新间隔
+const dataRefreshInterval = ref(10);
+
 // 初始化加载配置
 onMounted(() => {
   currentLanguage.value = globalStore.currentLanguage;
   darkMode.value = globalStore.darkMode;
   primaryColor.value = globalStore.primaryColor as string;
+  dataRefreshInterval.value = globalStore.refreshInterval;
 });
 
 // 重置
@@ -101,6 +105,8 @@ const updateFactory = () => {
     globalStore.setCurrentLanguage(currentLanguage.value as any);
   if (darkMode.value !== globalStore.darkMode) globalStore.darkMode = darkMode.value;
   if (primaryColor.value !== globalStore.primaryColor) globalStore.primaryColor = primaryColor.value;
+  if (dataRefreshInterval.value !== globalStore.refreshInterval)
+    globalStore.setRefreshInterval(dataRefreshInterval.value);
   window.location.reload();
 };
 </script>
@@ -220,6 +226,13 @@ const updateFactory = () => {
           <el-form-item :label="$t('layout.primaryColor')">
             <el-color-picker v-model="primaryColor" />
           </el-form-item>
+          <el-form-item :label="$t('layout.dataRefreshInterval')">
+            <el-input-number v-model="dataRefreshInterval" controls-position="right" :min="5">
+              <template #suffix>
+                <span>s</span>
+              </template>
+            </el-input-number>
+          </el-form-item>
         </el-form>
       </template>
       <template #footer>
@@ -283,6 +296,14 @@ const updateFactory = () => {
 
     .el-color-picker__trigger {
       border: none;
+    }
+
+    .el-select {
+      width: 80%;
+    }
+
+    .el-input-number {
+      width: 60%;
     }
   }
 

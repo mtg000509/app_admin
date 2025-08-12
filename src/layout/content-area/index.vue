@@ -39,6 +39,7 @@ watch(
 
 <template>
   <div
+    v-loading="globalStore.pageLoading"
     class="box"
     element-loading-text="Loading..."
     :element-loading-spinner="SVG_ICON"

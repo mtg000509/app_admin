@@ -83,6 +83,27 @@ const useGlobalStore = defineStore(
       contentShow.value = !contentShow.value;
     }, 500);
 
+    // 页面加载
+    const pageLoading = ref(false);
+
+    // 页面开始加载
+    const startPageLoading = () => {
+      pageLoading.value = true;
+    };
+
+    // 页面结束加载
+    const endPageLoading = () => {
+      pageLoading.value = false;
+    };
+
+    // 数据刷新间隔
+    const refreshInterval = ref(10);
+
+    // 设置数据刷新间隔
+    const setRefreshInterval = (value: number) => {
+      refreshInterval.value = value;
+    };
+
     // 初始化
     const setupInitialize = () => {
       // 获取偏好信息
@@ -95,9 +116,15 @@ const useGlobalStore = defineStore(
 
       // 获取 sessionStorage 数据，恢复数据
       try {
-        const sessionData = JSON.parse(sessionStorage.getItem(SESSION_KEY) || '');
-        if (Object.hasOwn(sessionData, 'currentLanguage')) setCurrentLanguage(sessionData.currentLanguage);
-        if (Object.hasOwn(sessionData, 'darkMode')) setDarkMode(sessionData.darkMode);
+        const sessionRaw = sessionStorage.getItem(SESSION_KEY);
+        const sessionData = sessionRaw ? JSON.parse(sessionRaw) : {};
+        if (sessionData) {
+          if (Object.hasOwn(sessionData, 'currentLanguage')) setCurrentLanguage(sessionData.currentLanguage);
+          if (Object.hasOwn(sessionData, 'darkMode')) setDarkMode(sessionData.darkMode);
+        } else {
+          setCurrentLanguage(currentLanguage.value);
+          setDarkMode(darkMode.value);
+        }
       } catch (e) {
         console.error('处理sessionStorage异常：', e);
       }
@@ -116,6 +143,11 @@ const useGlobalStore = defineStore(
       toggleMenuFold,
       contentShow,
       refreshContentShow,
+      pageLoading,
+      startPageLoading,
+      endPageLoading,
+      refreshInterval,
+      setRefreshInterval,
     };
   },
   {
